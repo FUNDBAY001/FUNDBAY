@@ -1,5 +1,6 @@
-- name: Setup Node
-     uses: actions/setup-node@v4
+name: Build Fundbay APK
+on:
+  workflow_dispatch:
     with:
       node-version: 20
 
