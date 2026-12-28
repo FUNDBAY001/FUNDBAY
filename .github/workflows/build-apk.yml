@@ -1,6 +1,16 @@
 name: Build Fundbay APK
 on:
-  workflow_dispatch:
+workflow_dispatch:
+
+jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout
+uses: actions/checkout@v4
+
+  - name: Setup Node
+    uses: actions/setup-node@v4
     with:
       node-version: 20
 
@@ -17,7 +27,8 @@ on:
       [ -f manifest.json ] && cp manifest.json www/ || true
       [ -f sw.js ] && cp sw.js www/ || true
       [ -f fundbay-logo.png ] && cp fundbay-logo.png www/ || true
-- name: Setup Capacitor Android
+
+  - name: Setup Capacitor Android
     run: |
       npm init -y
       npm install @capacitor/core @capacitor/cli @capacitor/android
