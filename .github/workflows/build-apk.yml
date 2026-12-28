@@ -16,8 +16,7 @@
       [ -f manifest.json ] && cp manifest.json www/ || true
       [ -f sw.js ] && cp sw.js www/ || true
       [ -f fundbay-logo.png ] && cp fundbay-logo.png www/ || true
-
-  - name: Setup Capacitor Android
+- name: Setup Capacitor Android
     run: |
       npm init -y
       npm install @capacitor/core @capacitor/cli @capacitor/android
@@ -26,8 +25,9 @@
       npx cap copy android
 
   - name: Build Debug APK
-    run: | 
-       cd android
+    run: |
+      cd android
+      chmod +x gradlew
       ./gradlew assembleDebug
 
   - name: Rename APK for company/app
