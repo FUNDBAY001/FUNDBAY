@@ -8,46 +8,39 @@ runs-on: ubuntu-latest
 steps:
 - name: Checkout
 uses: actions/checkout@v4
-
-  - name: Setup Node
-    uses: actions/setup-node@v4
-    with:
-      node-version: 20
-
-  - name: Setup Java
-    uses: actions/setup-java@v4
-    with:
-      distribution: temurin
-      java-version: 17
-
-  - name: Prepare web folder
-    run: |
-      mkdir -p www
-      cp index.html www/
-      [ -f manifest.json ] && cp manifest.json www/ || true
-      [ -f sw.js ] && cp sw.js www/ || true
-      [ -f fundbay-logo.png ] && cp fundbay-logo.png www/ || true
-
-  - name: Setup Capacitor Android
-    run: |
-      npm init -y
-      npm install @capacitor/core @capacitor/cli @capacitor/android
-      npx cap init "Fundbay" com.fundbay.app --web-dir www
-      npx cap add android
-      npx cap copy android
-
-  - name: Build Debug APK
-    run: |
-      cd android
-      chmod +x gradlew
-      ./gradlew assembleDebug
-
-  - name: Rename APK for company/app
-    run: |
-      cp android/app/build/outputs/apk/debug/app-debug.apk Fundbay.apk
-
-  - name: Upload APK Artifact
-    uses: actions/upload-artifact@v4
-    with:
-      name: fundbay-apk
-      path: Fundbay.apk
+- name: Setup Node
+uses: actions/setup-node@v4
+with:
+node-version: 20
+- name: Setup Java
+uses: actions/setup-java@v4
+with:
+distribution: temurin
+java-version: 17
+- name: Prepare web folder
+run: |
+mkdir -p www
+cp index.html www/
+[ -f manifest.json ] && cp manifest.json www/ || true
+[ -f sw.js ] && cp sw.js www/ || true
+[ -f fundbay-logo.png ] && cp fundbay-logo.png www/ || true
+- name: Setup Capacitor Android
+run: |
+npm init -y
+npm install @capacitor/core @capacitor/cli @capacitor/android
+npx cap init "Fundbay" com.fundbay.app --web-dir www
+npx cap add android
+npx cap copy android
+- name: Build Debug APK
+run: |
+cd android
+chmod +x gradlew
+./gradlew assembleDebug
+- name: Rename APK for company/app
+run: |
+cp android/app/build/outputs/apk/debug/app-debug.apk Fundbay.apk
+- name: Upload APK Artifact
+uses: actions/upload-artifact@v4
+with:
+name: fundbay-apk
+path: Fundbay.apk
